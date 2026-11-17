@@ -12,4 +12,4 @@ This schematic supports a 3-axis accelerometer subsystem built around a SparkFun
 
 ## Resources
 
-The schematic as a PDF download is available [*here*](IndivSubsystemSchematic.pdf), and the Zip folder of the project [*here*](AK_SSS_RevC.zip).
+The schematic as a PDF download is available [*here*](IndivSubsystemSchematic.pdf), and the Zip folder of the project [*here*](AK_SSS_RevD.zip)
