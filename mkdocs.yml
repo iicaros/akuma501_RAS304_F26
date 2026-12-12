@@ -60,11 +60,14 @@ extra_javascript:
 not_in_nav: |
   static
 
-copyright: "Copyright &copy; 2025 team-name-here"
+copyright: "Copyright &copy; 2026 Aakash Kumar, Team 104"
 
 extra:
   generator: false
   social:
-    - icon: fontawesome/regular/file-code
-      link: /2025_fall
-      name: 2023 Site
+    - icon: fontawesome/solid/users
+      link: https://ras304-f26-team104.github.io/RAS304-F26-104/
+      name: Team 104 Website
+    - icon: fontawesome/brands/github
+      link: https://github.com/iicaros/akuma501_RAS304_F26
+      name: GitHub Repository

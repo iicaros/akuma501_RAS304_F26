@@ -26,3 +26,22 @@ Team Connections: Connector 1 (J2, 2x4) runs to our main hub (Sakiya: Board 1). 
 ![Individual block diagram](indivblockdiagram.png)
 
 **Figure 1:** Final individual block diagram for the slip detection subsystem (Board 5).
+
+## How Each Block Meets the Product Requirements
+
+The table below ties each block in Figure 1 to the team's [product requirements](https://ras304-f26-team104.github.io/RAS304-F26-104/04-Product-Requirements/). Requirement numbers match the team page.
+
+| Block | What it Does | Product Requirements Supported |
+| --- | --- | --- |
+| LIS3DH accelerometer (U3) | Measures X, Y, and Z motion at 100 Hz so the board can detect vibration from an object slipping in the gripper | **2.1** hold payloads securely: a slip is detected so the main hub can tighten the grip. **2.2/2.3** 100 Hz sampling with fast feedback. **1.1** gives feedback when grasping different objects |
+| PIC18F57Q43 Curiosity Nano (U4) | Reads the accelerometer over I2C, filters out gravity, decides when the board is shaking, and sends slip messages | **2.1** closes the loop between slip and grip force. **2.13/2.15** the gravity filter tracks orientation, so readings stay repeatable without recalibration. **6.1** the USB serial port shows the firmware output for checking |
+| Power input and regulation (J1, F1, D2, U1, U2) | Turns the 9V battery into regulated 5V and 3.3V rails | **2.17** 5V rail from a 9V input. **6.4** the 1A fuse protects against over-current and shorts. D2 protects against a reversed battery |
+| Team bus I/O, Connector 1 (J2) | UART TX/RX, shared ESTOP, and SLIP_INT to the main hub (Board 1) | **2.1** sends slip alerts to the hub that drives the grip servo. **2.4/2.10** the shared ESTOP stops the board immediately. **3.4** one connector links the board to the team system |
+| Status LEDs (D3, D4) and power LED (D1) | Show power, sensor found, slip detected, and E-STOP states | **2.12/2.16** a user can see at a glance whether a problem is a missing sensor, a slip, or an E-STOP, without a debugger |
+| Push button (SW1) | Tests or clears a slip alert | **2.12** simple self-test of the alert path without other boards connected |
+| GPIO debug header (J3) and test points (TP1-TP11) | Bring out spare pins, I2C, power rails, and key signals for probing | **2.12/2.16** faults can be found with a multimeter or scope instead of deep debugging. **3.2** each test point matches a labeled net on the schematic |
+| Socketed Curiosity Nano and LIS3DH breakout | Both plug into female headers instead of being soldered | **4.3** worn or damaged parts can be replaced without rebuilding the board. **3.1** simple assembly |
+
+## Source Files
+
+The draw.io source file and the exported image for the block diagram are available [*here*](board5-block-diagram-source.zip).
