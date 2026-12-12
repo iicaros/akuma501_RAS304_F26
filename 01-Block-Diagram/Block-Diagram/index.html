@@ -1313,12 +1313,12 @@
 <tr>
 <td>LIS3DH accelerometer (U3)</td>
 <td>Measures X, Y, and Z motion at 100 Hz so the board can detect vibration from an object slipping in the gripper</td>
-<td><strong>2.1</strong> hold payloads securely: a slip is detected so the main hub can tighten the grip. <strong>2.2/2.3</strong> 100 Hz sampling with fast feedback. <strong>1.1</strong> gives feedback when grasping different objects</td>
+<td><strong>2.1</strong> hold payloads securely: when the vibration shows the gripper is exerting too much force, the main hub is told to loosen the grip so the object is held without being crushed. <strong>2.10</strong> backing off the grip helps keep the servo from stalling. <strong>2.2/2.3</strong> 100 Hz sampling with fast feedback. <strong>1.1</strong> gives feedback when grasping different objects</td>
 </tr>
 <tr>
 <td>PIC18F57Q43 Curiosity Nano (U4)</td>
 <td>Reads the accelerometer over I2C, filters out gravity, decides when the board is shaking, and sends slip messages</td>
-<td><strong>2.1</strong> closes the loop between slip and grip force. <strong>2.13/2.15</strong> the gravity filter tracks orientation, so readings stay repeatable without recalibration. <strong>6.1</strong> the USB serial port shows the firmware output for checking</td>
+<td><strong>2.1</strong> closes the loop between the measured vibration and the grip force. <strong>2.13/2.15</strong> the gravity filter tracks orientation, so readings stay repeatable without recalibration. <strong>6.1</strong> the USB serial port shows the firmware output for checking</td>
 </tr>
 <tr>
 <td>Power input and regulation (J1, F1, D2, U1, U2)</td>
