@@ -10,13 +10,36 @@ The power section runs along the top edge of the board, with the barrel jack, fu
 
 Both copper layers carry a ground pour with thermal relief connections. Power and ground traces are 1.02 mm (40 mil) wide and signal traces are 0.25 mm. The board passes KiCad DRC with zero errors and the JLCDFM manufacturing check with zero errors.
 
-![PCB front](PCB-Front.png){style width:"350" height:"300;"}
-**Figure 1:** Front (top layer) of the Board 5 PCB layout.
+## ECAD Layout (KiCad)
 
-![PCB back](PCB-Back.png){style width:"350" height:"300;"}
-**Figure 2:** Back (bottom layer) of the Board 5 PCB layout.
+![PCB front](PCB-Front.png){ width="450" }
 
+**Figure 1:** Front (top layer) of the final PCB design in KiCad.
+
+![PCB back](PCB-Back.png){ width="450" }
+
+**Figure 2:** Back (bottom layer) of the final PCB design in KiCad.
+
+## Raw PCB (Before Population)
+
+![Raw PCB front](photos/raw-front.jpg){ width="450" }
+
+**Figure 3:** Front of the bare PCB as received from the manufacturer, before any parts were soldered.
+
+![Raw PCB back](photos/raw-back.jpg){ width="450" }
+
+**Figure 4:** Back of the bare PCB before population.
+
+## Final PCB (After Soldering and Testing)
+
+![Soldered PCB front](photos/soldered-front.jpg){ width="450" }
+
+**Figure 5:** Front of the finished PCB after soldering and testing, with the PIC18F57Q43 Curiosity Nano and the LIS3DH breakout installed.
+
+![Soldered PCB back](photos/soldered-back.jpg){ width="450" }
+
+**Figure 6:** Back of the finished PCB after soldering and testing.
 
 ## Resources
 
-The PCB layout as a PDF download is available [*here*](AK_PCB_Layout.pdf), the Zip folder of the KiCad project [*here*](AK_SSS_RevD.zip), and the Zip folder of the Gerber and drill files [*here*](Kumar_Aakash_Team104.zip)
+The PCB layout as a PDF download is available [*here*](AK_PCB_Layout.pdf), the Zip folder of the final KiCad project (Rev D) [*here*](AK_SSS_RevD.zip), and the Zip folder of the Gerber and drill files submitted for manufacturing [*here*](Kumar_Aakash_Team104.zip).

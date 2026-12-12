@@ -9,9 +9,42 @@ tags:
 
 Sensor: A SparkFun LIS3DH 3-axis accelerometer breakout (with headers) captures motion and vibration data when an object starts to slip. It talks to the PIC18F57Q43 over I2C (RB1 = SCL, RB2 = SDA), and its INT1 pin (RA0) can alert the microcontroller the moment a motion threshold is crossed. The original plan used an analog ADXL335BCPZ with op-amp filters and peak detectors; that design was dropped because the ADXL335BCPZ only comes in a surface-mount package (see below).
 
-Power Source: A 9V battery feeds the barrel jack and an onboard L7805 regulator, which provides 5V for the Curiosity Nano, LEDs, and push button. An LD1117V33 steps the 5V rail down to 3.3V for the accelerometer breakout and its I2C bus.
+Power Source: A 9V battery feeds the barrel jack (J1), a 1A fuse (F1), and a 1N4007 reverse-polarity diode (D2) into an onboard L7805 regulator, which provides 5V for the Curiosity Nano, LEDs, and push button. The Curiosity Nano is powered from this 5V rail through its VTG pin (jumper JP2), and jumper JP1 ties VOFF to ground so the Nano's own regulator is turned off. An LD1117V33 steps the 5V rail down to 3.3V for the accelerometer breakout and its I2C bus.
 
-Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya: Board 1). Pin 1 receives UART data from the hub, Pin 2 sends UART data to the hub, Pin 3 carries the shared ESTOP signal, Pin 4 sends the SLIP_INT alert, and Pin 5 is ground.
+Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya: Board 1). Pin 1 receives UART data from the hub, Pin 2 sends UART data to the hub, Pin 3 carries the shared ESTOP signal, Pin 4 sends the SLIP_INT alert, and Pin 8 is ground. Pins 5, 6, and 7 are not connected.
+
+Debugging: A 2x8 GPIO header (J3) breaks out 11 spare microcontroller pins (EH1-EH11), the I2C bus, +5V, 3.3V, and ground so signals can be probed or new hardware added without changing the PCB.
+
+---
+
+## Final Major Components Summary
+
+The table below lists the major components in the final design (Rev D schematic). Passive components, connectors, LEDs, test points, and pushbuttons are not included.
+
+*Table 1: Final major components for the slip detection subsystem.*
+
+| Image | Component | Part Number | Role in the Design | Key Specs | Cost |
+| --- | --- | --- | --- | --- | --- |
+| ![dm164150-curiosity-nano](images/dm164150-curiosity-nano.png){ width="70" } | PIC18F57Q43 Curiosity Nano (U4) | DM164150 | Reads the accelerometer, detects slips, reports to the main hub | 64 MHz, 5 UARTs, I2C, 1.8V - 5.5V | Course kit |
+| ![lis3dh-sen20659](images/lis3dh-sen20659.png){ width="70" } | SparkFun LIS3DH Breakout (U3) | SEN-20659 | Senses vibration when an object slips | 3-axis, ±2 g to ±16 g, I2C, 3.3V, through-hole pins | $7.70 |
+| ![l7805cv](images/l7805cv.png){ width="70" } | L7805 5V Regulator (U1) | L7805CV | 9V battery to 5V rail | 1.5A, 7V - 35V in, TO-220 | $1.14 |
+| ![ld1117v33](images/ld1117v33.png){ width="70" } | LD1117V33 3.3V Regulator (U2) | LD1117V33 | 5V rail to 3.3V for the accelerometer | 800 mA, 4.3V - 15V in, TO-220 | $0.80 |
+| ![en22](images/en22.png){ width="70" } | Energizer 9V Alkaline Battery | EN22 | Portable power through the barrel jack (J1) | 9V, about 500 - 600 mAh | $2.75 |
+
+*Unit costs are taken from the [Bill of Materials](../03-BOM/BOM.md) at the quantity ordered.*
+
+---
+
+## Changes Since the Initial Submission
+
+| Change | Reason |
+| --- | --- |
+| `ADXL335BCPZ` analog accelerometer replaced with the SparkFun LIS3DH breakout (`SEN-20659`) | The ADXL335BCPZ only comes in a surface-mount LFCSP package and the PCB must be through-hole. The breakout was approved by the instructor. |
+| TLV9062 op-amp high-pass filters and peak detectors removed | The LIS3DH outputs digital data over I2C, so filtering and peak detection are now done in firmware. This removed several parts and the analog-to-digital conversion step. |
+| ADC inputs (RA0, RA5, RA6) replaced with I2C1 (RB1, RB2) and an INT1 input (RA0) | Matches the new digital sensor. |
+| Power changed from the Curiosity Nano 5V line to a 9V battery, barrel jack, fuse, diode, and onboard L7805 | Each team board needs its own power so all five boards are not tied to wall outlets or one USB port. |
+| Interboard connector set to 2x4 (J2) with UART RX/TX, ESTOP, SLIP_INT, and ground | Agreed with the team so the main hub can receive slip alerts and send a shared emergency stop. |
+| 2x8 GPIO debug header (J3), test points, push button, and debug LEDs added | Teaching team feedback to make the board easier to test and debug. |
 
 ---
 
@@ -24,6 +57,8 @@ Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya
     * $8.88/each
     * [DigiKey Product Page](https://www.digikey.com/en/products/detail/analog-devices-inc/ADXL335BCPZ/1999326)
 
+    ![adxl335bcpz](images/adxl335bcpz.png){ width="150" }
+
     | Pros | Cons |
     | --- | --- |
     | Small size fits directly on the PCB without needing a separate daughterboard | Very small pins make it harder to solder by hand |
@@ -34,6 +69,8 @@ Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya
 
     * $(no info)/each
     * [DigiKey Product Page](https://www.digikey.com/en/products/detail/nxp-usa-inc/MMA7361LCR1/2508910)
+
+    ![mma7361lcr1](images/mma7361lcr1.png){ width="150" }
 
     | Pros | Cons |
     | --- | --- |
@@ -46,6 +83,8 @@ Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya
     * $19.54/each
     * [WinSource Electronics Product Page](https://www.win-source.net/products/detail/kionix-inc/kxtc9-2050-fr.html)
 
+    ![kxtc9-2050](images/kxtc9-2050.png){ width="150" }
+
     | Pros | Cons |
     | --- | --- |
     | Direct X, Y, and Z analog outputs that work with the filter stages | Most expensive option at $19.54 and only available through a third-party broker (WinSource) |
@@ -57,6 +96,8 @@ Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya
     * $8.01/each
     * [DigiKey Product Page](https://www.digikey.com/en/products/detail/analog-devices-inc/ADXL345BCCZ/2034829)
 
+    ![adxl345bccz](images/adxl345bccz.png){ width="150" }
+
     | Pros | Cons |
     | --- | --- |
     | Least expensive in-stock accelerometer on DigiKey ($8.01) | Outputs digital signals, so it will not work with the analog high-pass filters and peak detectors |
@@ -67,6 +108,8 @@ Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya
 
     * $7.70/each
     * [DigiKey Product Page](https://www.digikey.com/en/products/detail/sparkfun-electronics/20659/21703932)
+
+    ![lis3dh-sen20659](images/lis3dh-sen20659.png){ width="150" }
 
     | Pros | Cons |
     | --- | --- |
@@ -91,6 +134,8 @@ Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya
     * $1.27/each
     * [DigiKey Product Page](https://www.digikey.com/en/products/detail/stmicroelectronics/LD1117V33/586012)
 
+    ![ld1117v33](images/ld1117v33.png){ width="150" }
+
     | Pros | Cons |
     | --- | --- |
     | Outputs a steady 3.3V and provides way more current (800 mA) than the accelerometer needs | Most expensive regulator option ($1.27 each) and uses up to 10 mA just to stay on |
@@ -102,6 +147,8 @@ Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya
     * $0.50/each
     * [DigiKey Product Page](https://www.digikey.com/en/products/detail/microchip-technology/MCP1700-3302E-TO/652680)
 
+    ![mcp1700](images/mcp1700.png){ width="150" }
+
     | Pros | Cons |
     | --- | --- |
     | Least expensive regulator option ($0.50 each) and wastes almost no power | Will burn out if connected to anything over 6V |
@@ -112,6 +159,8 @@ Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya
 
     * $1.13/each
     * [DigiKey Product Page](https://www.digikey.com/en/products/detail/stmicroelectronics/LM317T/591677)
+
+    ![lm317t](images/lm317t.png){ width="150" }
 
     | Pros | Cons |
     | --- | --- |
@@ -141,6 +190,8 @@ Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya
     * $11.99/each
     * [DigiKey Product Page](https://www.digikey.com/en/products/detail/tenergy-corporation/30003/16634139)
 
+    ![tenergy-30003](images/tenergy-30003.png){ width="150" }
+
     | Pros | Cons |
     | --- | --- |
     | Allows testing the board without wall cords and costs less than the wall adapter ($11.99) | Needs an extra 5V regulator before going into the board |
@@ -151,9 +202,11 @@ Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya
     * $2.75/each
     * [DigiKey Product Page](https://www.digikey.com/en/products/detail/energizer-battery-company/EN22/706980)
 
+    ![en22](images/en22.png){ width="150" }
+
     | Pros | Cons |
     | --- | --- |
-    | Lowest upfront cost ($2.75) and easy to swap in for quick testing | Runs out after about 4.8 hours of use and cannot be recharged |
+    | Lowest upfront cost ($2.75) and easy to swap in for quick testing | Runs out after about 4 hours at the worst-case current draw (see the Power Budget) and cannot be recharged |
     | Small and easy to clip onto a test board | Needs a 5V regulator and turns extra voltage into heat |
 
 **Choice:** Option 3: 9V Alkaline Battery through the barrel jack
@@ -161,21 +214,54 @@ Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya
 **Rationale:** Having all five team boards plugged into wall outlets at the same time would be difficult to manage, so each board runs from its own 9V battery through a barrel jack. The onboard L7805 regulator turns the 9V into a steady 5V for the Curiosity Nano, LEDs, and push button, and the LD1117V33 then supplies 3.3V to the accelerometer breakout. The battery is inexpensive, easy to swap, and keeps the gripper portable.
 
 
-## Pin Table
+## MCC Configuration (PIC18F57Q43)
 
-| MCU Pin | Mode | Direction | Connected To | Description |
+The microcontroller was configured in MPLAB X with MCC Melody. The settings below are taken from the generated project (`RAS304-Slip-Subsystem.X`) and match the Rev D schematic.
+
+*Table 2: MCC Melody subsystem configuration.*
+
+| Subsystem | MCC Setting | Pins | Purpose |
+| --- | --- | --- | --- |
+| System clock | HFINTOSC 64 MHz, WDT off | - | CPU clock; baud rates derive from it |
+| I2C1 (Host) | 100 kHz, interrupt driven | SCL = RB1, SDA = RB2 | Reads the LIS3DH at 100 Hz |
+| UART3 | 115200 baud, 8N1 | TX = RA2 | Slip messages to main hub (J2 pin 2) |
+| UART1 | 115200 baud, 8N1 | RX = RC4 | Data from main hub (J2 pin 1) |
+| UART5 | 115200 baud, 8N1, printf | TX = RF0, RX = RF1 | USB serial to PC for testing |
+| Interrupts | Global interrupts on | - | Needed by the I2C1 driver |
+| Pin Manager (GPIO) | See Table 3 | GPIO | Interrupt, slip alert, button, E-STOP, LEDs |
+
+*Table 3: Microcontroller pins used.*
+
+| MCU Pin (Nano Pin) | Function | Dir. | Connected To | Description |
 | --- | --- | --- | --- | --- |
-| `RB1` | `I2C SCL` | Output | LIS3DH Breakout (SCL), J3 Pin 5 | I2C clock to the accelerometer (3.3V bus) |
-| `RB2` | `I2C SDA` | Bidirectional | LIS3DH Breakout (SDA), J3 Pin 6 | I2C data to/from the accelerometer (3.3V bus) |
-| `RA0` | `Digital I/O` (interrupt-on-change) | Input | LIS3DH Breakout (INT1) | Motion/slip interrupt from the accelerometer |
-| `RA1` | `Digital I/O` | Output | J2 Pin 4 (SLIP_INT) | Slip alert to Main Hub (Board 1) |
-| `RA2` | `UART TX` | Output | J2 Pin 2 (UART_TX) | Serial data to Main Hub (Board 1) |
-| `RC4` | `UART RX` | Input | J2 Pin 1 (UART_RX) | Serial data from Main Hub (Board 1) |
-| `RB0` | `Digital I/O` (interrupt) | Input | J2 Pin 3 (ESTOP) | Shared emergency stop from Main Hub |
-| `RA4` | `Digital I/O` | Input | Push button SW1 (10k pull-up) | Test slip alert / clear alert (reads low when pressed) |
-| `RD0` | `Digital I/O` | Output | Green debug LED (D3) | Status indicator |
-| `RD1` | `Digital I/O` | Output | Red debug LED (D4) | Slip / fault indicator |
-| `RA3, RA7, RB3, RB5, RC0, RC1, RC2, RC3, RC5, RD3, RD4, RD5` | `Digital I/O` | Unused | J3 Extra Header (EH1-EH12) | Spare GPIO for debugging and expansion |
+| `RB1` (10) | I2C1 SCL | Out (open-drain) | LIS3DH SCL, J3-5 | I2C clock (3.3V pull-up on breakout) |
+| `RB2` (9) | I2C1 SDA | In/Out (open-drain) | LIS3DH SDA, J3-6 | I2C data (3.3V pull-up on breakout) |
+| `RA2` (45) | UART3 TX | Out | J2-2 (UART_TX) | Serial data to main hub |
+| `RC4` (11) | UART1 RX | In | J2-1 (UART_RX) | Serial data from main hub |
+| `RB0` (46) | GPIO, weak pull-up | In | J2-3 (ESTOP) | Emergency stop, active low |
+| `RA1` (44) | GPIO | Out | J2-4 (SLIP_INT) | Slip alert line to main hub |
+| `RA0` (43) | GPIO (IOC) | In | LIS3DH INT1 | Motion interrupt from accelerometer |
+| `RA4` (17) | GPIO | In | SW1 (10k pull-up) | Test / clear slip alert, low when pressed |
+| `RD0` (20) | GPIO | Out | D3 green LED | On = accelerometer running |
+| `RD1` (21) | GPIO | Out | D4 red LED | On = slip; blinking = sensor missing or E-STOP |
+| `RF0` / `RF1` | UART5 TX / RX | Out / In | Nano debugger | USB serial to PC |
+| `RF3` | GPIO | Out | Nano LED0 | Blinks while main loop runs |
+| `RA3, RA7, RB3, RB5, RC0-RC3, RC5, RD3, RD4` | GPIO | Unused | J3 (EH1-EH11) | Spare pins for debugging |
+
+*Table 4: J3 GPIO debug header pinout.*
+
+| J3 Pin | Signal | MCU Pin | J3 Pin | Signal | MCU Pin |
+| --- | --- | --- | --- | --- | --- |
+| 1 | +5V | - | 2 | GND | - |
+| 3 | EH1 | RA3 | 4 | EH2 | RA7 |
+| 5 | I2C_SCL | RB1 | 6 | I2C_SDA | RB2 |
+| 7 | EH3 | RB3 | 8 | EH4 | RB5 |
+| 9 | EH5 | RC0 | 10 | EH6 | RC1 |
+| 11 | EH7 | RC2 | 12 | EH8 | RC3 |
+| 13 | EH9 | RC5 | 14 | EH10 | RD3 |
+| 15 | EH11 | RD4 | 16 | 3.3V | - |
+
+**Note:** The current firmware reports slips to the hub as a UART3 message. RA0 (INT1), RA1 (SLIP_INT), and RA4 (push button) are wired on the PCB and left as digital inputs in MCC, so the hardware interrupt and slip-alert line can be enabled in firmware without any board changes.
 
 > ## Component Selection Rationale Overview
 
