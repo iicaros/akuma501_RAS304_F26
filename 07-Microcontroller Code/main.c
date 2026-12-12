@@ -12,6 +12,8 @@
  * MCC Melody needs:
  *   - I2C1 Host, 100 kHz, interrupt driven, SCL RB1 / SDA RB2
  *   - UART5, 115200 8N1, "Redirect Printf to UART" enabled, TX RF0 / RX RF1
+ *   - UART3, 115200 8N1, TX RA2 (team link to host board)
+ *   - UART1, 115200 8N1, RX RC4 (team link from host board)
  *
  * Output: CSV lines "x_mg,y_mg,z_mg,level_mg,shaking" at 100 Hz.
  * Flat on a table you should see roughly 0, 0, +1000.
@@ -25,7 +27,8 @@
  *                      = E-STOP active (resumes when ESTOP goes high)
  *
  * E-STOP: RB0 (J2 pin 3), active low.
- * Team link: UART3 TX on RA2 (J2 pin 2), 9600 baud - "shake detected, level=<mg>"
+ * Team link: UART3 TX on RA2 (J2 pin 2), 115200 baud - "shake detected, level=<mg>"
+ *            UART1 RX on RC4 (J2 pin 1), 115200 baud
  */
 
 #include "mcc_generated_files/system/system.h"
@@ -254,9 +257,10 @@ static uint16_t Shake_Update(int16_t x, int16_t y, int16_t z, bool *shaking)
  * - then every TEAM_REPORT_SAMPLES while it keeps shaking, with the
  *   highest level seen since the last message
  *
- * At 9600 baud one message takes ~25-30 ms to send, so it can't go out on
- * every 100 Hz sample. Sending is non-blocking: Team_Service() pushes out a
- * byte whenever UART3 has room, so the accelerometer loop never waits on it.
+ * At 115200 baud one message takes ~2-3 ms to send. It is rate limited so the
+ * host board isn't flooded with a message on every 100 Hz sample. Sending is
+ * non-blocking: Team_Service() pushes out a byte whenever UART3 has room, so
+ * the accelerometer loop never waits on it.
  */
 #define TEAM_REPORT_SAMPLES   25      // 25 samples @ 100 Hz = a message every 250 ms while shaking
 

@@ -383,13 +383,35 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../Appendix/" class="md-tabs__link">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
           
   
   
     
   
-  Appendix
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  09 Resources
 
         </a>
       </li>
@@ -414,7 +436,9 @@
           
             
               
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden="">
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -975,14 +999,59 @@
     
       
         
-          
-        
+      
+    
+    
+    
+      
+      
+    
+    
       
         
-      
         
       
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
         
+  
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 Hardware V2
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
       
         
       
@@ -1004,14 +1073,14 @@
   
   
   
-    <a href="../../Appendix/" class="md-nav__link">
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Appendix
+    09 Resources
   
 
     
@@ -1038,7 +1107,9 @@
             
             
               
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden="">
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -1089,6 +1160,8 @@
               
                 
 
+  
+
 
 
   
@@ -1138,6 +1211,8 @@
               <article class="md-content__inner md-typeset">
                 
                   
+  
+
 
 
   
@@ -1154,31 +1229,34 @@
 <h2 id="overview">Overview</h2>
 <p>This Bill of Materials covers every component on my slip-detection subsystem schematic: the LIS3DH accelerometer breakout (I2C), power regulation, debug LEDs and push button, test points, and the Curiosity Nano interface headers. Parts are grouped by supplier:</p>
 <ul>
-<li><strong>DigiKey</strong>: parts being ordered. Quantities follow the class rule of one for the breadboard, one for the PCB, and 1-2 spares, rounded up to a price break where that was cheaper.</li>
+<li><strong>DigiKey</strong>: parts ordered for this board. Quantities follow the class rule of one for the breadboard, one for the PCB, and 1-2 spares, rounded up to a price break where that was cheaper.</li>
 <li><strong>TECH 162</strong>: parts taken from the lab inventory or the course kit (capacitors, headers, barrel jack, fuse and fuse holder). These are not ordered.</li>
 <li><strong>On hand</strong>: parts I already own (LEDs, resistors, tactile switch, jumper shunts and the 1N4007 diode). These are not ordered.</li>
 </ul>
+<p>This is the final BOM for the Rev D board, laid out in the class BOM template. All DigiKey parts were ordered on 11/16/2026 and all were received. Unit production cost is the DigiKey unit price at a higher quantity price break, which shows what the board would cost in volume. Surplus is the number received minus the number needed per board.</p>
 <p>All parts are through-hole. The accelerometer is a SparkFun LIS3DH breakout with 0.1 in headers (approved by the instructor), which plugs directly into the PCB. The Curiosity Nano board is not included because it is supplied separately.</p>
 <h2 id="bill-of-materials">Bill of Materials</h2>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../BOM-Screenshot.png" data-desc-position="bottom"><img alt="" src="../BOM-Screenshot.png"></a>
-<strong>Figure 1:</strong> Bill of Materials spreadsheet.</p>
 <p><em>Table 1: Bill of Materials for the slip-detection subsystem.</em></p>
-<details>
-<summary>Click to expand the full BOM table</summary>
+<div class="bom-table">
 <table>
 <thead>
 <tr>
 <th style="text-align: left;"><strong>Part Name/Description</strong></th>
-<th style="text-align: left;"><strong>Qty (per board)</strong></th>
-<th style="text-align: left;"><strong>Qty Ordered</strong></th>
-<th style="text-align: left;"><strong>Unit Cost</strong></th>
-<th style="text-align: left;"><strong>Total Cost</strong></th>
+<th style="text-align: left;"><strong>Unit Quantity</strong></th>
+<th style="text-align: left;"><strong>Unit Prototype Cost</strong></th>
+<th style="text-align: left;"><strong>Total Prototype Cost</strong></th>
+<th style="text-align: left;"><strong>Unit Production Cost</strong></th>
+<th style="text-align: left;"><strong>Total Production Cost</strong></th>
 <th style="text-align: left;"><strong>Manufacturer</strong></th>
-<th style="text-align: left;"><strong>Manufacturer #</strong></th>
-<th style="text-align: left;"><strong>Supplier</strong></th>
-<th style="text-align: left;"><strong>Supplier #</strong></th>
+<th style="text-align: left;"><strong>Manufacturer Part #</strong></th>
 <th style="text-align: left;"><strong>Vendor Link</strong></th>
 <th style="text-align: left;"><strong>Datasheet Link</strong></th>
+<th style="text-align: left;"><strong>Supplier</strong></th>
+<th style="text-align: left;"><strong>Supplier Part #</strong></th>
+<th style="text-align: left;"><strong># Ordered</strong></th>
+<th style="text-align: left;"><strong>Date Ordered</strong></th>
+<th style="text-align: left;"><strong># Received</strong></th>
+<th style="text-align: left;"><strong>Surplus</strong></th>
 <th style="text-align: left;"><strong>Schematic Reference Designators</strong></th>
 </tr>
 </thead>
@@ -1186,274 +1264,391 @@
 <tr>
 <td style="text-align: left;">SparkFun LIS3DH 3-axis accelerometer breakout with headers, I2C, 3.3 V, 0.1 in pins</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">2</td>
 <td style="text-align: left;">$7.70</td>
-<td style="text-align: left;">$15.40</td>
+<td style="text-align: left;">$7.70</td>
+<td style="text-align: left;">$7.70</td>
+<td style="text-align: left;">$7.70</td>
 <td style="text-align: left;">SparkFun Electronics</td>
 <td style="text-align: left;">SEN-20659</td>
-<td style="text-align: left;">DigiKey</td>
-<td style="text-align: left;">1568-20659-ND</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/sparkfun-electronics/20659/21703932">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.st.com/resource/en/datasheet/lis3dh.pdf">Datasheet</a></td>
+<td style="text-align: left;">DigiKey</td>
+<td style="text-align: left;">1568-20659-ND</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">11/16/2026</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">1</td>
 <td style="text-align: left;">U3</td>
 </tr>
 <tr>
 <td style="text-align: left;">PC test point, miniature, red, through-hole</td>
 <td style="text-align: left;">11</td>
-<td style="text-align: left;">13</td>
-<td style="text-align: left;">$0.203</td>
-<td style="text-align: left;">$2.64</td>
+<td style="text-align: left;">$0.20</td>
+<td style="text-align: left;">$2.23</td>
+<td style="text-align: left;">$0.19</td>
+<td style="text-align: left;">$2.09</td>
 <td style="text-align: left;">Keystone Electronics</td>
 <td style="text-align: left;">5000</td>
-<td style="text-align: left;">DigiKey</td>
-<td style="text-align: left;">36-5000-ND</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/keystone-electronics/5000/255326">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.keyelco.com/userAssets/file/M65p84.pdf">Datasheet</a></td>
+<td style="text-align: left;">DigiKey</td>
+<td style="text-align: left;">36-5000-ND</td>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">11/16/2026</td>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">2</td>
 <td style="text-align: left;">TP1-TP11</td>
 </tr>
 <tr>
 <td style="text-align: left;">5 V linear regulator, 1.5 A, TO-220</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">3</td>
 <td style="text-align: left;">$1.14</td>
-<td style="text-align: left;">$3.42</td>
+<td style="text-align: left;">$1.14</td>
+<td style="text-align: left;">$0.83</td>
+<td style="text-align: left;">$0.83</td>
 <td style="text-align: left;">STMicroelectronics</td>
 <td style="text-align: left;">L7805CV</td>
-<td style="text-align: left;">DigiKey</td>
-<td style="text-align: left;">497-1443-5-ND</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/stmicroelectronics/L7805CV/585964">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.st.com/resource/en/datasheet/l78.pdf">Datasheet</a></td>
+<td style="text-align: left;">DigiKey</td>
+<td style="text-align: left;">497-1443-5-ND</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">11/16/2026</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">2</td>
 <td style="text-align: left;">U1</td>
 </tr>
 <tr>
 <td style="text-align: left;">3.3 V LDO regulator, 800 mA, TO-220</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">3</td>
 <td style="text-align: left;">$0.80</td>
-<td style="text-align: left;">$2.40</td>
+<td style="text-align: left;">$0.80</td>
+<td style="text-align: left;">$0.71</td>
+<td style="text-align: left;">$0.71</td>
 <td style="text-align: left;">STMicroelectronics</td>
 <td style="text-align: left;">LD1117V33</td>
-<td style="text-align: left;">DigiKey</td>
-<td style="text-align: left;">497-1491-5-ND</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/stmicroelectronics/LD1117V33/586012">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.st.com/resource/en/datasheet/ld1117.pdf">Datasheet</a></td>
+<td style="text-align: left;">DigiKey</td>
+<td style="text-align: left;">497-1491-5-ND</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">11/16/2026</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">2</td>
 <td style="text-align: left;">U2</td>
 </tr>
 <tr>
 <td style="text-align: left;">Female socket header, 1x40, 2.54 mm, through-hole (cut to two 1x28 for Curiosity Nano and two 1x6 for LIS3DH breakout)</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Generic (lab stock)</td>
 <td style="text-align: left;">1x40 female header, 2.54 mm</td>
-<td style="text-align: left;">TECH 162</td>
-<td style="text-align: left;">Lab stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/result?keywords=1x40%20female%20header%202.54mm">DigiKey</a></td>
 <td style="text-align: left;">N/A</td>
+<td style="text-align: left;">TECH 162</td>
+<td style="text-align: left;">Lab stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">U3, U4 (sockets)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Male pin header, 1x40, 2.54 mm, through-hole, breakaway (cut to 2x4, 2x8 and two 1x2)</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Sullins Connector Solutions</td>
 <td style="text-align: left;">PREC040SABN-RC</td>
-<td style="text-align: left;">TECH 162</td>
-<td style="text-align: left;">Lab stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/sullins-connector-solutions/PREC040SABN-RC/2775014">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/sullins-connector-solutions/PREC040SABN-RC/2775014">Datasheet</a></td>
+<td style="text-align: left;">TECH 162</td>
+<td style="text-align: left;">Lab stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">J2, J3, JP1, JP2</td>
 </tr>
 <tr>
 <td style="text-align: left;">DC barrel jack, 2.1 x 5.5 mm, through-hole</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Same Sky (CUI Devices)</td>
 <td style="text-align: left;">PJ-102AH</td>
-<td style="text-align: left;">TECH 162</td>
-<td style="text-align: left;">Lab stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/PJ-102AH/408448">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.sameskydevices.com/product/resource/pj-102ah.pdf">Datasheet</a></td>
+<td style="text-align: left;">TECH 162</td>
+<td style="text-align: left;">Lab stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">J1</td>
 </tr>
 <tr>
 <td style="text-align: left;">Fuse holder, 5 x 20 mm cartridge, PCB through-hole</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Keystone Electronics</td>
 <td style="text-align: left;">4628</td>
-<td style="text-align: left;">TECH 162</td>
-<td style="text-align: left;">Lab stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/keystone-electronics/4628/2137316">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/keystone-electronics/4628/2137316">Datasheet</a></td>
+<td style="text-align: left;">TECH 162</td>
+<td style="text-align: left;">Lab stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">F1 (holder)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Fuse, 1 A, 5 x 20 mm cartridge</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Eaton Bussmann</td>
 <td style="text-align: left;">BK1-S500-1-R</td>
-<td style="text-align: left;">TECH 162</td>
-<td style="text-align: left;">Lab stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/eaton-electronics-division/BK1-S500-1-R/5420003">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/eaton-electronics-division/BK1-S500-1-R/5420003">Datasheet</a></td>
+<td style="text-align: left;">TECH 162</td>
+<td style="text-align: left;">Lab stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">F1</td>
 </tr>
 <tr>
 <td style="text-align: left;">10 uF aluminum electrolytic capacitor, 50 V, radial, 4 mm dia, 2 mm lead spacing</td>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Generic (lab capacitor assortment)</td>
 <td style="text-align: left;">10uF 50V 4mm radial</td>
-<td style="text-align: left;">TECH 162</td>
-<td style="text-align: left;">Lab stock / kit</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/result?keywords=10uF%2050V%20radial%204mm">DigiKey</a></td>
 <td style="text-align: left;">N/A</td>
+<td style="text-align: left;">TECH 162</td>
+<td style="text-align: left;">Lab stock / kit</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">C1, C2, C3</td>
 </tr>
 <tr>
 <td style="text-align: left;">0.1 uF ceramic capacitor, +/-10%, X7R, 50 V, radial</td>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Vishay BC Components</td>
 <td style="text-align: left;">K104K10X7RF5UH5</td>
-<td style="text-align: left;">TECH 162</td>
-<td style="text-align: left;">Lab stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/K104K10X7RF5UH5/2356879">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.vishay.com/docs/45171/kseries.pdf">Datasheet</a></td>
+<td style="text-align: left;">TECH 162</td>
+<td style="text-align: left;">Lab stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">C4, C5, C6</td>
 </tr>
 <tr>
 <td style="text-align: left;">Rectifier diode, 1000 V, 1 A, DO-41, axial</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Diodes Incorporated (or equivalent)</td>
 <td style="text-align: left;">1N4007</td>
-<td style="text-align: left;">On hand</td>
-<td style="text-align: left;">Own stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/result?keywords=1N4007">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.diodes.com/assets/Datasheets/ds28002.pdf">Datasheet</a></td>
+<td style="text-align: left;">On hand</td>
+<td style="text-align: left;">Own stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">D2</td>
 </tr>
 <tr>
 <td style="text-align: left;">Tactile switch, SPST-NO, 6 x 6 mm, 50 mA 24 V, through-hole</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">TE Connectivity</td>
 <td style="text-align: left;">1825910-6</td>
-<td style="text-align: left;">On hand</td>
-<td style="text-align: left;">Own stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/te-connectivity-alcoswitch-switches/1825910-6/1632536">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/te-connectivity-alcoswitch-switches/1825910-6/1632536">Datasheet</a></td>
+<td style="text-align: left;">On hand</td>
+<td style="text-align: left;">Own stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">SW1</td>
 </tr>
 <tr>
 <td style="text-align: left;">Jumper shunt, 2-position, 2.54 mm</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Generic</td>
 <td style="text-align: left;">2.54 mm jumper shunt</td>
-<td style="text-align: left;">On hand</td>
-<td style="text-align: left;">Own stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/result?keywords=jumper%20shunt%202.54mm">DigiKey</a></td>
 <td style="text-align: left;">N/A</td>
+<td style="text-align: left;">On hand</td>
+<td style="text-align: left;">Own stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">JP1, JP2 (shunts)</td>
 </tr>
 <tr>
 <td style="text-align: left;">LED, green 569 nm, 3 mm (T-1), diffused, through-hole</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Lite-On</td>
 <td style="text-align: left;">LTL-4231N</td>
-<td style="text-align: left;">On hand</td>
-<td style="text-align: left;">Own stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/lite-on-inc/LTL-4231N/214440">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/lite-on-inc/LTL-4231N/214440">Datasheet</a></td>
+<td style="text-align: left;">On hand</td>
+<td style="text-align: left;">Own stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">D1, D3</td>
 </tr>
 <tr>
 <td style="text-align: left;">LED, red 625 nm, 3 mm (T-1), diffused, through-hole</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Lite-On</td>
 <td style="text-align: left;">LTL-4221N</td>
-<td style="text-align: left;">On hand</td>
-<td style="text-align: left;">Own stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/lite-on-inc/LTL-4221N/214530">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/lite-on-inc/LTL-4221N/214530">Datasheet</a></td>
+<td style="text-align: left;">On hand</td>
+<td style="text-align: left;">Own stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">D4</td>
 </tr>
 <tr>
 <td style="text-align: left;">Resistor 1 kOhm, 5%, 1/4 W, carbon film, axial</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Stackpole Electronics</td>
 <td style="text-align: left;">CF14JT1K00</td>
-<td style="text-align: left;">On hand</td>
-<td style="text-align: left;">Own stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF14JT1K00/1830350">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.seielect.com/catalog/sei-cf_cfm.pdf">Datasheet</a></td>
+<td style="text-align: left;">On hand</td>
+<td style="text-align: left;">Own stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">R1</td>
 </tr>
 <tr>
 <td style="text-align: left;">Resistor 10 kOhm, 5%, 1/4 W, carbon film, axial</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Stackpole Electronics</td>
 <td style="text-align: left;">CF14JT10K0</td>
-<td style="text-align: left;">On hand</td>
-<td style="text-align: left;">Own stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/result?keywords=CF14JT10K0">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.seielect.com/catalog/sei-cf_cfm.pdf">Datasheet</a></td>
+<td style="text-align: left;">On hand</td>
+<td style="text-align: left;">Own stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">R2</td>
 </tr>
 <tr>
 <td style="text-align: left;">Resistor 220 Ohm, 5%, 1/4 W, carbon film, axial</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">$0.00</td>
+<td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">$0.00</td>
 <td style="text-align: left;">Stackpole Electronics</td>
 <td style="text-align: left;">CF14JT220R</td>
-<td style="text-align: left;">On hand</td>
-<td style="text-align: left;">Own stock</td>
 <td style="text-align: left;"><a href="https://www.digikey.com/en/products/result?keywords=CF14JT220R">DigiKey</a></td>
 <td style="text-align: left;"><a href="https://www.seielect.com/catalog/sei-cf_cfm.pdf">Datasheet</a></td>
+<td style="text-align: left;">On hand</td>
+<td style="text-align: left;">Own stock</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">0</td>
 <td style="text-align: left;">R3, R4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total cost per board</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>$11.87</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>$11.32</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
 </tr>
 </tbody>
 </table>
-</details>
+</div>
+<p><strong>Prototype cost per board:</strong> $11.87</p>
+<p><strong>Production cost per board:</strong> $11.32</p>
+<p><em>Per-board costs do not include the Curiosity Nano or the 9V battery.</em></p>
 <p><strong>DigiKey order total (before tax and shipping): $23.86</strong></p>
-<p><em>Total Cost = Qty Ordered x Unit Cost. TECH 162 and on-hand parts are listed at $0.00 because they are not purchased.</em></p>
+<p><em>Total Prototype and Production Cost = Unit Quantity x Unit Cost. The DigiKey order total uses # Ordered x Unit Prototype Cost. TECH 162 and on-hand parts are listed at $0.00 because they are not purchased.</em></p>
 <p>Prices were taken from DigiKey on 11/12/2026 and 11/15/2026 at the quantity tier being ordered.</p>
 <p>The spreadsheet version is available <a href="../ak_bom_304.xlsx">here</a>.</p>
 
@@ -1468,6 +1663,8 @@
 
 
 
+
+  
 
 
 
@@ -1490,6 +1687,8 @@
         <footer class="md-footer">
   
     
+      
+        
       
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
@@ -1534,7 +1733,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2025 team-name-here
+      Copyright © 2026 Aakash Kumar, Team 104
     </div>
   
   
@@ -1547,8 +1746,16 @@
     
     
     
-    <a href="/2025_fall" target="_blank" rel="noopener" title="2023 Site" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 48h112v88c0 39.8 32.2 72 72 72h88v240c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16m160 19.9 92.1 92.1H248c-13.3 0-24-10.7-24-24zM64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V186.5c0-17-6.7-33.3-18.7-45.3L242.7 18.7C230.7 6.7 214.5 0 197.5 0zm106.2 295.6c8.6-10.1 7.5-25.2-2.6-33.8s-25.2-7.5-33.8 2.6l-48 56c-7.7 9-7.7 22.2 0 31.2l48 56c8.6 10.1 23.8 11.2 33.8 2.6s11.2-23.8 2.6-33.8L135.6 336zm80-31.2c-8.6-10.1-23.8-11.2-33.8-2.6s-11.2 23.8-2.6 33.8l34.6 40.4-34.6 40.4c-8.6 10.1-7.5 25.2 2.6 33.8s25.2 7.5 33.8-2.6l48-56c7.7-9 7.7-22.2 0-31.2z"></path></svg>
+    <a href="https://ras304-f26-team104.github.io/RAS304-F26-104/" target="_blank" rel="noopener" title="Team 104 Website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M320 16a104 104 0 1 1 0 208 104 104 0 1 1 0-208M96 88a72 72 0 1 1 0 144 72 72 0 1 1 0-144M0 416c0-70.7 57.3-128 128-128 12.8 0 25.2 1.9 36.9 5.4C132 330.2 112 378.8 112 432v16c0 11.4 2.4 22.2 6.7 32H32c-17.7 0-32-14.3-32-32zm521.3 64c4.3-9.8 6.7-20.6 6.7-32v-16c0-53.2-20-101.8-52.9-138.6 11.7-3.5 24.1-5.4 36.9-5.4 70.7 0 128 57.3 128 128v32c0 17.7-14.3 32-32 32zM472 160a72 72 0 1 1 144 0 72 72 0 1 1-144 0M160 432c0-88.4 71.6-160 160-160s160 71.6 160 160v16c0 17.7-14.3 32-32 32H192c-17.7 0-32-14.3-32-32z"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/iicaros/akuma501_RAS304_F26" target="_blank" rel="noopener" title="GitHub Repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
     </a>
   
 </div>

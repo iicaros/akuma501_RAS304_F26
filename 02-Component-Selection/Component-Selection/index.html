@@ -383,13 +383,35 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../Appendix/" class="md-tabs__link">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
           
   
   
     
   
-  Appendix
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  09 Resources
 
         </a>
       </li>
@@ -664,6 +686,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#final-major-components-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Major Components Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-since-the-initial-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes Since the Initial Submission
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#major-component-selections" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -714,10 +758,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pin-table" class="md-nav__link">
+  <a href="#mcc-configuration-pic18f57q43" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pin Table
+        MCC Configuration (PIC18F57Q43)
       
     </span>
   </a>
@@ -1036,14 +1080,59 @@
     
       
         
-          
-        
+      
+    
+    
+    
+      
+      
+    
+    
       
         
-      
         
       
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
         
+  
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 Hardware V2
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
       
         
       
@@ -1065,14 +1154,14 @@
   
   
   
-    <a href="../../Appendix/" class="md-nav__link">
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Appendix
+    09 Resources
   
 
     
@@ -1120,6 +1209,28 @@
     <span class="md-ellipsis">
       
         Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-major-components-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Major Components Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-since-the-initial-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes Since the Initial Submission
       
     </span>
   </a>
@@ -1177,10 +1288,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pin-table" class="md-nav__link">
+  <a href="#mcc-configuration-pic18f57q43" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pin Table
+        MCC Configuration (PIC18F57Q43)
       
     </span>
   </a>
@@ -1275,8 +1386,104 @@
 
 <h2 id="overview">Overview</h2>
 <p>Sensor: A SparkFun LIS3DH 3-axis accelerometer breakout (with headers) captures motion and vibration data when an object starts to slip. It talks to the PIC18F57Q43 over I2C (RB1 = SCL, RB2 = SDA), and its INT1 pin (RA0) can alert the microcontroller the moment a motion threshold is crossed. The original plan used an analog ADXL335BCPZ with op-amp filters and peak detectors; that design was dropped because the ADXL335BCPZ only comes in a surface-mount package (see below).</p>
-<p>Power Source: A 9V battery feeds the barrel jack and an onboard L7805 regulator, which provides 5V for the Curiosity Nano, LEDs, and push button. An LD1117V33 steps the 5V rail down to 3.3V for the accelerometer breakout and its I2C bus.</p>
-<p>Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya: Board 1). Pin 1 receives UART data from the hub, Pin 2 sends UART data to the hub, Pin 3 carries the shared ESTOP signal, Pin 4 sends the SLIP_INT alert, and Pin 5 is ground.</p>
+<p>Power Source: A 9V battery feeds the barrel jack (J1), a 1A fuse (F1), and a 1N4007 reverse-polarity diode (D2) into an onboard L7805 regulator, which provides 5V for the Curiosity Nano, LEDs, and push button. The Curiosity Nano is powered from this 5V rail through its VTG pin (jumper JP2), and jumper JP1 ties VOFF to ground so the Nano's own regulator is turned off. An LD1117V33 steps the 5V rail down to 3.3V for the accelerometer breakout and its I2C bus.</p>
+<p>Team Connections: The 2x4 interboard connector (J2) runs to our main hub (Sakiya: Board 1). Pin 1 receives UART data from the hub, Pin 2 sends UART data to the hub, Pin 3 carries the shared ESTOP signal, Pin 4 sends the SLIP_INT alert, and Pin 8 is ground. Pins 5, 6, and 7 are not connected.</p>
+<p>Debugging: A 2x8 GPIO header (J3) breaks out 11 spare microcontroller pins (EH1-EH11), the I2C bus, +5V, 3.3V, and ground so signals can be probed or new hardware added without changing the PCB.</p>
+<hr>
+<h2 id="final-major-components-summary">Final Major Components Summary</h2>
+<p>The table below lists the major components in the final design (Rev D schematic). Passive components, connectors, LEDs, test points, and pushbuttons are not included.</p>
+<p><em>Table 1: Final major components for the slip detection subsystem.</em></p>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Component</th>
+<th>Part Number</th>
+<th>Role in the Design</th>
+<th>Key Specs</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/dm164150-curiosity-nano.png" data-desc-position="bottom"><img alt="dm164150-curiosity-nano" src="../images/dm164150-curiosity-nano.png" width="70"></a></td>
+<td>PIC18F57Q43 Curiosity Nano (U4)</td>
+<td>DM164150</td>
+<td>Reads the accelerometer, detects slips, reports to the main hub</td>
+<td>64 MHz, 5 UARTs, I2C, 1.8V - 5.5V</td>
+<td>Course kit</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/lis3dh-sen20659.png" data-desc-position="bottom"><img alt="lis3dh-sen20659" src="../images/lis3dh-sen20659.png" width="70"></a></td>
+<td>SparkFun LIS3DH Breakout (U3)</td>
+<td>SEN-20659</td>
+<td>Senses vibration when an object slips</td>
+<td>3-axis, ±2 g to ±16 g, I2C, 3.3V, through-hole pins</td>
+<td>$7.70</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/l7805cv.png" data-desc-position="bottom"><img alt="l7805cv" src="../images/l7805cv.png" width="70"></a></td>
+<td>L7805 5V Regulator (U1)</td>
+<td>L7805CV</td>
+<td>9V battery to 5V rail</td>
+<td>1.5A, 7V - 35V in, TO-220</td>
+<td>$1.14</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/ld1117v33.png" data-desc-position="bottom"><img alt="ld1117v33" src="../images/ld1117v33.png" width="70"></a></td>
+<td>LD1117V33 3.3V Regulator (U2)</td>
+<td>LD1117V33</td>
+<td>5V rail to 3.3V for the accelerometer</td>
+<td>800 mA, 4.3V - 15V in, TO-220</td>
+<td>$0.80</td>
+</tr>
+<tr>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/en22.png" data-desc-position="bottom"><img alt="en22" src="../images/en22.png" width="70"></a></td>
+<td>Energizer 9V Alkaline Battery</td>
+<td>EN22</td>
+<td>Portable power through the barrel jack (J1)</td>
+<td>9V, about 500 - 600 mAh</td>
+<td>$2.75</td>
+</tr>
+</tbody>
+</table>
+<p><em>Unit costs are taken from the <a href="../../03-BOM/BOM/">Bill of Materials</a> at the quantity ordered.</em></p>
+<hr>
+<h2 id="changes-since-the-initial-submission">Changes Since the Initial Submission</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ADXL335BCPZ</code> analog accelerometer replaced with the SparkFun LIS3DH breakout (<code>SEN-20659</code>)</td>
+<td>The ADXL335BCPZ only comes in a surface-mount LFCSP package and the PCB must be through-hole. The breakout was approved by the instructor.</td>
+</tr>
+<tr>
+<td>TLV9062 op-amp high-pass filters and peak detectors removed</td>
+<td>The LIS3DH outputs digital data over I2C, so filtering and peak detection are now done in firmware. This removed several parts and the analog-to-digital conversion step.</td>
+</tr>
+<tr>
+<td>ADC inputs (RA0, RA5, RA6) replaced with I2C1 (RB1, RB2) and an INT1 input (RA0)</td>
+<td>Matches the new digital sensor.</td>
+</tr>
+<tr>
+<td>Power changed from the Curiosity Nano 5V line to a 9V battery, barrel jack, fuse, diode, and onboard L7805</td>
+<td>Each team board needs its own power so all five boards are not tied to wall outlets or one USB port.</td>
+</tr>
+<tr>
+<td>Interboard connector set to 2x4 (J2) with UART RX/TX, ESTOP, SLIP_INT, and ground</td>
+<td>Agreed with the team so the main hub can receive slip alerts and send a shared emergency stop.</td>
+</tr>
+<tr>
+<td>2x8 GPIO debug header (J3), test points, push button, and debug LEDs added</td>
+<td>Teaching team feedback to make the board easier to test and debug.</td>
+</tr>
+</tbody>
+</table>
 <hr>
 <h2 id="major-component-selections">Major Component Selections</h2>
 <h3 id="3-axis-accelerometer-slip-detection-subsystem"><strong>3-Axis Accelerometer (Slip Detection Subsystem)</strong></h3>
@@ -1287,6 +1494,7 @@
 <li>$8.88/each</li>
 <li><a href="https://www.digikey.com/en/products/detail/analog-devices-inc/ADXL335BCPZ/1999326">DigiKey Product Page</a></li>
 </ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/adxl335bcpz.png" data-desc-position="bottom"><img alt="adxl335bcpz" src="../images/adxl335bcpz.png" width="150"></a></p>
 <table>
 <thead>
 <tr>
@@ -1316,6 +1524,7 @@
 <li>$(no info)/each</li>
 <li><a href="https://www.digikey.com/en/products/detail/nxp-usa-inc/MMA7361LCR1/2508910">DigiKey Product Page</a></li>
 </ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/mma7361lcr1.png" data-desc-position="bottom"><img alt="mma7361lcr1" src="../images/mma7361lcr1.png" width="150"></a></p>
 <table>
 <thead>
 <tr>
@@ -1345,6 +1554,7 @@
 <li>$19.54/each</li>
 <li><a href="https://www.win-source.net/products/detail/kionix-inc/kxtc9-2050-fr.html">WinSource Electronics Product Page</a></li>
 </ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/kxtc9-2050.png" data-desc-position="bottom"><img alt="kxtc9-2050" src="../images/kxtc9-2050.png" width="150"></a></p>
 <table>
 <thead>
 <tr>
@@ -1374,6 +1584,7 @@
 <li>$8.01/each</li>
 <li><a href="https://www.digikey.com/en/products/detail/analog-devices-inc/ADXL345BCCZ/2034829">DigiKey Product Page</a></li>
 </ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/adxl345bccz.png" data-desc-position="bottom"><img alt="adxl345bccz" src="../images/adxl345bccz.png" width="150"></a></p>
 <table>
 <thead>
 <tr>
@@ -1403,6 +1614,7 @@
 <li>$7.70/each</li>
 <li><a href="https://www.digikey.com/en/products/detail/sparkfun-electronics/20659/21703932">DigiKey Product Page</a></li>
 </ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/lis3dh-sen20659.png" data-desc-position="bottom"><img alt="lis3dh-sen20659" src="../images/lis3dh-sen20659.png" width="150"></a></p>
 <table>
 <thead>
 <tr>
@@ -1440,6 +1652,7 @@
 <li>$1.27/each</li>
 <li><a href="https://www.digikey.com/en/products/detail/stmicroelectronics/LD1117V33/586012">DigiKey Product Page</a></li>
 </ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/ld1117v33.png" data-desc-position="bottom"><img alt="ld1117v33" src="../images/ld1117v33.png" width="150"></a></p>
 <table>
 <thead>
 <tr>
@@ -1469,6 +1682,7 @@
 <li>$0.50/each</li>
 <li><a href="https://www.digikey.com/en/products/detail/microchip-technology/MCP1700-3302E-TO/652680">DigiKey Product Page</a></li>
 </ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/mcp1700.png" data-desc-position="bottom"><img alt="mcp1700" src="../images/mcp1700.png" width="150"></a></p>
 <table>
 <thead>
 <tr>
@@ -1498,6 +1712,7 @@
 <li>$1.13/each</li>
 <li><a href="https://www.digikey.com/en/products/detail/stmicroelectronics/LM317T/591677">DigiKey Product Page</a></li>
 </ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/lm317t.png" data-desc-position="bottom"><img alt="lm317t" src="../images/lm317t.png" width="150"></a></p>
 <table>
 <thead>
 <tr>
@@ -1554,6 +1769,7 @@
 <li>$11.99/each</li>
 <li><a href="https://www.digikey.com/en/products/detail/tenergy-corporation/30003/16634139">DigiKey Product Page</a></li>
 </ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/tenergy-30003.png" data-desc-position="bottom"><img alt="tenergy-30003" src="../images/tenergy-30003.png" width="150"></a></p>
 <table>
 <thead>
 <tr>
@@ -1579,6 +1795,7 @@
 <li>$2.75/each</li>
 <li><a href="https://www.digikey.com/en/products/detail/energizer-battery-company/EN22/706980">DigiKey Product Page</a></li>
 </ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/en22.png" data-desc-position="bottom"><img alt="en22" src="../images/en22.png" width="150"></a></p>
 <table>
 <thead>
 <tr>
@@ -1589,7 +1806,7 @@
 <tbody>
 <tr>
 <td>Lowest upfront cost ($2.75) and easy to swap in for quick testing</td>
-<td>Runs out after about 4.8 hours of use and cannot be recharged</td>
+<td>Runs out after about 4 hours at the worst-case current draw (see the Power Budget) and cannot be recharged</td>
 </tr>
 <tr>
 <td>Small and easy to clip onto a test board</td>
@@ -1601,97 +1818,248 @@
 </ol>
 <p><strong>Choice:</strong> Option 3: 9V Alkaline Battery through the barrel jack</p>
 <p><strong>Rationale:</strong> Having all five team boards plugged into wall outlets at the same time would be difficult to manage, so each board runs from its own 9V battery through a barrel jack. The onboard L7805 regulator turns the 9V into a steady 5V for the Curiosity Nano, LEDs, and push button, and the LD1117V33 then supplies 3.3V to the accelerometer breakout. The battery is inexpensive, easy to swap, and keeps the gripper portable.</p>
-<h2 id="pin-table">Pin Table</h2>
+<h2 id="mcc-configuration-pic18f57q43">MCC Configuration (PIC18F57Q43)</h2>
+<p>The microcontroller was configured in MPLAB X with MCC Melody. The settings below are taken from the generated project (<code>RAS304-Slip-Subsystem.X</code>) and match the Rev D schematic.</p>
+<p><em>Table 2: MCC Melody subsystem configuration.</em></p>
 <table>
 <thead>
 <tr>
-<th>MCU Pin</th>
-<th>Mode</th>
-<th>Direction</th>
+<th>Subsystem</th>
+<th>MCC Setting</th>
+<th>Pins</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System clock</td>
+<td>HFINTOSC 64 MHz, WDT off</td>
+<td>-</td>
+<td>CPU clock; baud rates derive from it</td>
+</tr>
+<tr>
+<td>I2C1 (Host)</td>
+<td>100 kHz, interrupt driven</td>
+<td>SCL = RB1, SDA = RB2</td>
+<td>Reads the LIS3DH at 100 Hz</td>
+</tr>
+<tr>
+<td>UART3</td>
+<td>115200 baud, 8N1</td>
+<td>TX = RA2</td>
+<td>Slip messages to main hub (J2 pin 2)</td>
+</tr>
+<tr>
+<td>UART1</td>
+<td>115200 baud, 8N1</td>
+<td>RX = RC4</td>
+<td>Data from main hub (J2 pin 1)</td>
+</tr>
+<tr>
+<td>UART5</td>
+<td>115200 baud, 8N1, printf</td>
+<td>TX = RF0, RX = RF1</td>
+<td>USB serial to PC for testing</td>
+</tr>
+<tr>
+<td>Interrupts</td>
+<td>Global interrupts on</td>
+<td>-</td>
+<td>Needed by the I2C1 driver</td>
+</tr>
+<tr>
+<td>Pin Manager (GPIO)</td>
+<td>See Table 3</td>
+<td>GPIO</td>
+<td>Interrupt, slip alert, button, E-STOP, LEDs</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 3: Microcontroller pins used.</em></p>
+<table>
+<thead>
+<tr>
+<th>MCU Pin (Nano Pin)</th>
+<th>Function</th>
+<th>Dir.</th>
 <th>Connected To</th>
 <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>RB1</code></td>
-<td><code>I2C SCL</code></td>
-<td>Output</td>
-<td>LIS3DH Breakout (SCL), J3 Pin 5</td>
-<td>I2C clock to the accelerometer (3.3V bus)</td>
+<td><code>RB1</code> (10)</td>
+<td>I2C1 SCL</td>
+<td>Out (open-drain)</td>
+<td>LIS3DH SCL, J3-5</td>
+<td>I2C clock (3.3V pull-up on breakout)</td>
 </tr>
 <tr>
-<td><code>RB2</code></td>
-<td><code>I2C SDA</code></td>
-<td>Bidirectional</td>
-<td>LIS3DH Breakout (SDA), J3 Pin 6</td>
-<td>I2C data to/from the accelerometer (3.3V bus)</td>
+<td><code>RB2</code> (9)</td>
+<td>I2C1 SDA</td>
+<td>In/Out (open-drain)</td>
+<td>LIS3DH SDA, J3-6</td>
+<td>I2C data (3.3V pull-up on breakout)</td>
 </tr>
 <tr>
-<td><code>RA0</code></td>
-<td><code>Digital I/O</code> (interrupt-on-change)</td>
-<td>Input</td>
-<td>LIS3DH Breakout (INT1)</td>
-<td>Motion/slip interrupt from the accelerometer</td>
+<td><code>RA2</code> (45)</td>
+<td>UART3 TX</td>
+<td>Out</td>
+<td>J2-2 (UART_TX)</td>
+<td>Serial data to main hub</td>
 </tr>
 <tr>
-<td><code>RA1</code></td>
-<td><code>Digital I/O</code></td>
-<td>Output</td>
-<td>J2 Pin 4 (SLIP_INT)</td>
-<td>Slip alert to Main Hub (Board 1)</td>
+<td><code>RC4</code> (11)</td>
+<td>UART1 RX</td>
+<td>In</td>
+<td>J2-1 (UART_RX)</td>
+<td>Serial data from main hub</td>
 </tr>
 <tr>
-<td><code>RA2</code></td>
-<td><code>UART TX</code></td>
-<td>Output</td>
-<td>J2 Pin 2 (UART_TX)</td>
-<td>Serial data to Main Hub (Board 1)</td>
+<td><code>RB0</code> (46)</td>
+<td>GPIO, weak pull-up</td>
+<td>In</td>
+<td>J2-3 (ESTOP)</td>
+<td>Emergency stop, active low</td>
 </tr>
 <tr>
-<td><code>RC4</code></td>
-<td><code>UART RX</code></td>
-<td>Input</td>
-<td>J2 Pin 1 (UART_RX)</td>
-<td>Serial data from Main Hub (Board 1)</td>
+<td><code>RA1</code> (44)</td>
+<td>GPIO</td>
+<td>Out</td>
+<td>J2-4 (SLIP_INT)</td>
+<td>Slip alert line to main hub</td>
 </tr>
 <tr>
-<td><code>RB0</code></td>
-<td><code>Digital I/O</code> (interrupt)</td>
-<td>Input</td>
-<td>J2 Pin 3 (ESTOP)</td>
-<td>Shared emergency stop from Main Hub</td>
+<td><code>RA0</code> (43)</td>
+<td>GPIO (IOC)</td>
+<td>In</td>
+<td>LIS3DH INT1</td>
+<td>Motion interrupt from accelerometer</td>
 </tr>
 <tr>
-<td><code>RA4</code></td>
-<td><code>Digital I/O</code></td>
-<td>Input</td>
-<td>Push button SW1 (10k pull-up)</td>
-<td>Test slip alert / clear alert (reads low when pressed)</td>
+<td><code>RA4</code> (17)</td>
+<td>GPIO</td>
+<td>In</td>
+<td>SW1 (10k pull-up)</td>
+<td>Test / clear slip alert, low when pressed</td>
 </tr>
 <tr>
-<td><code>RD0</code></td>
-<td><code>Digital I/O</code></td>
-<td>Output</td>
-<td>Green debug LED (D3)</td>
-<td>Status indicator</td>
+<td><code>RD0</code> (20)</td>
+<td>GPIO</td>
+<td>Out</td>
+<td>D3 green LED</td>
+<td>On = accelerometer running</td>
 </tr>
 <tr>
-<td><code>RD1</code></td>
-<td><code>Digital I/O</code></td>
-<td>Output</td>
-<td>Red debug LED (D4)</td>
-<td>Slip / fault indicator</td>
+<td><code>RD1</code> (21)</td>
+<td>GPIO</td>
+<td>Out</td>
+<td>D4 red LED</td>
+<td>On = slip; blinking = sensor missing or E-STOP</td>
 </tr>
 <tr>
-<td><code>RA3, RA7, RB3, RB5, RC0, RC1, RC2, RC3, RC5, RD3, RD4, RD5</code></td>
-<td><code>Digital I/O</code></td>
+<td><code>RF0</code> / <code>RF1</code></td>
+<td>UART5 TX / RX</td>
+<td>Out / In</td>
+<td>Nano debugger</td>
+<td>USB serial to PC</td>
+</tr>
+<tr>
+<td><code>RF3</code></td>
+<td>GPIO</td>
+<td>Out</td>
+<td>Nano LED0</td>
+<td>Blinks while main loop runs</td>
+</tr>
+<tr>
+<td><code>RA3, RA7, RB3, RB5, RC0-RC3, RC5, RD3, RD4</code></td>
+<td>GPIO</td>
 <td>Unused</td>
-<td>J3 Extra Header (EH1-EH12)</td>
-<td>Spare GPIO for debugging and expansion</td>
+<td>J3 (EH1-EH11)</td>
+<td>Spare pins for debugging</td>
 </tr>
 </tbody>
 </table>
+<p><em>Table 4: J3 GPIO debug header pinout.</em></p>
+<table>
+<thead>
+<tr>
+<th>J3 Pin</th>
+<th>Signal</th>
+<th>MCU Pin</th>
+<th>J3 Pin</th>
+<th>Signal</th>
+<th>MCU Pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>+5V</td>
+<td>-</td>
+<td>2</td>
+<td>GND</td>
+<td>-</td>
+</tr>
+<tr>
+<td>3</td>
+<td>EH1</td>
+<td>RA3</td>
+<td>4</td>
+<td>EH2</td>
+<td>RA7</td>
+</tr>
+<tr>
+<td>5</td>
+<td>I2C_SCL</td>
+<td>RB1</td>
+<td>6</td>
+<td>I2C_SDA</td>
+<td>RB2</td>
+</tr>
+<tr>
+<td>7</td>
+<td>EH3</td>
+<td>RB3</td>
+<td>8</td>
+<td>EH4</td>
+<td>RB5</td>
+</tr>
+<tr>
+<td>9</td>
+<td>EH5</td>
+<td>RC0</td>
+<td>10</td>
+<td>EH6</td>
+<td>RC1</td>
+</tr>
+<tr>
+<td>11</td>
+<td>EH7</td>
+<td>RC2</td>
+<td>12</td>
+<td>EH8</td>
+<td>RC3</td>
+</tr>
+<tr>
+<td>13</td>
+<td>EH9</td>
+<td>RC5</td>
+<td>14</td>
+<td>EH10</td>
+<td>RD3</td>
+</tr>
+<tr>
+<td>15</td>
+<td>EH11</td>
+<td>RD4</td>
+<td>16</td>
+<td>3.3V</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> The current firmware reports slips to the hub as a UART3 message. RA0 (INT1), RA1 (SLIP_INT), and RA4 (push button) are wired on the PCB and left as digital inputs in MCC, so the hardware interrupt and slip-alert line can be enabled in firmware without any board changes.</p>
 <blockquote>
 <h2 id="component-selection-rationale-overview">Component Selection Rationale Overview</h2>
 </blockquote>
@@ -1778,7 +2146,7 @@ From this 5V rail, a dedicated LD1117V33 voltage regulator steps the power down 
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2025 team-name-here
+      Copyright © 2026 Aakash Kumar, Team 104
     </div>
   
   
@@ -1791,8 +2159,16 @@ From this 5V rail, a dedicated LD1117V33 voltage regulator steps the power down 
     
     
     
-    <a href="/2025_fall" target="_blank" rel="noopener" title="2023 Site" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 48h112v88c0 39.8 32.2 72 72 72h88v240c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16m160 19.9 92.1 92.1H248c-13.3 0-24-10.7-24-24zM64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V186.5c0-17-6.7-33.3-18.7-45.3L242.7 18.7C230.7 6.7 214.5 0 197.5 0zm106.2 295.6c8.6-10.1 7.5-25.2-2.6-33.8s-25.2-7.5-33.8 2.6l-48 56c-7.7 9-7.7 22.2 0 31.2l48 56c8.6 10.1 23.8 11.2 33.8 2.6s11.2-23.8 2.6-33.8L135.6 336zm80-31.2c-8.6-10.1-23.8-11.2-33.8-2.6s-11.2 23.8-2.6 33.8l34.6 40.4-34.6 40.4c-8.6 10.1-7.5 25.2 2.6 33.8s25.2 7.5 33.8-2.6l48-56c7.7-9 7.7-22.2 0-31.2z"></path></svg>
+    <a href="https://ras304-f26-team104.github.io/RAS304-F26-104/" target="_blank" rel="noopener" title="Team 104 Website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M320 16a104 104 0 1 1 0 208 104 104 0 1 1 0-208M96 88a72 72 0 1 1 0 144 72 72 0 1 1 0-144M0 416c0-70.7 57.3-128 128-128 12.8 0 25.2 1.9 36.9 5.4C132 330.2 112 378.8 112 432v16c0 11.4 2.4 22.2 6.7 32H32c-17.7 0-32-14.3-32-32zm521.3 64c4.3-9.8 6.7-20.6 6.7-32v-16c0-53.2-20-101.8-52.9-138.6 11.7-3.5 24.1-5.4 36.9-5.4 70.7 0 128 57.3 128 128v32c0 17.7-14.3 32-32 32zM472 160a72 72 0 1 1 144 0 72 72 0 1 1-144 0M160 432c0-88.4 71.6-160 160-160s160 71.6 160 160v16c0 17.7-14.3 32-32 32H192c-17.7 0-32-14.3-32-32z"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/iicaros/akuma501_RAS304_F26" target="_blank" rel="noopener" title="GitHub Repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
     </a>
   
 </div>
