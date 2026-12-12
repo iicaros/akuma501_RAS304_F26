@@ -31,7 +31,7 @@ The Smart Gripper we are constructing is an end-effector that uses a five-node a
 <font size=4> Board 5 - Accelerometer Slip Detection</font>
 </center>
 
-My board is the slip detection node of the smart gripper. A SparkFun LIS3DH 3-axis accelerometer sends motion data over I2C to a PIC18F57Q43 Curiosity Nano 100 times per second. The firmware removes the effect of gravity from each reading and watches for the sudden vibration that happens when an object starts to slide in the gripper. When a slip is detected, the board turns on its red LED and sends a slip message to the main hub (Board 1) over UART, so the hub can tighten the grip. The board also follows the team's shared E-STOP line and runs from its own 9V battery through onboard 5V and 3.3V regulators.
+My board is the slip detection node of the smart gripper. A SparkFun LIS3DH 3-axis accelerometer sends motion data over I2C to a PIC18F57Q43 Curiosity Nano 100 times per second. The firmware removes the effect of gravity from each reading and watches for the sudden vibration that happens when an object starts to slide in the gripper. When this vibration is detected, the board turns on its red LED and sends a slip message to the main hub (Board 1) over UART, telling the hub to loosen the grip because the gripper is exerting too much force. The board also follows the team's shared E-STOP line and runs from its own 9V battery through onboard 5V and 3.3V regulators.
 
 ### Datasheet Contents
 
